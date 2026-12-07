@@ -26,19 +26,20 @@ body {
 h1 {
   font-size: 28px; /* Smaller base for mobile */
   margin-bottom: 20px;
-  color: white;
+  color: inherit;
 }
 
 h2 {
   font-size: 20px; /* Smaller base for mobile */
   margin: 0 0 15px;
-  color: white;
+  color: inherit;
 }
 
 .start-screen button,
 .genre-select button,
 .options button,
-.results button {
+.results button,
+.error button {
   padding: 8px 16px; /* Slightly smaller for mobile */
   margin: 5px;
   border: none;
@@ -61,16 +62,91 @@ h2 {
   background-color: #218838;
 }
 
-.genre-select button:nth-child(1) {
-  background-color: #007bff;
-}
-
-.genre-select button:nth-child(2) {
-  background-color: #8b4513;
-}
 
 .genre-select button:hover {
   opacity: 0.9;
+}
+
+/* Difficulty picker: glass-style pills, selected one is solid white */
+.difficulty-select {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.genre-select .difficulty-select button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  max-width: 120px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  color: white;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.genre-select .difficulty-select button:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.genre-select .difficulty-select button.selected {
+  background: white;
+  border-color: white;
+  color: #1a1a1a;
+  font-weight: bold;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.difficulty-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.results button,
+.error button {
+  border: 2px solid transparent;
+  font-weight: bold;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.results .btn-primary,
+.error .btn-primary {
+  background-color: #28a745;
+}
+
+.results .btn-primary:hover,
+.error .btn-primary:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+}
+
+.results .btn-secondary,
+.error .btn-secondary {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.results .btn-secondary:hover,
+.error .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.results button:focus-visible,
+.error button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
 }
 
 .game {
@@ -112,7 +188,8 @@ h2 {
 
 .timer {
   font-size: 20px; /* Smaller for mobile */
-  color: #ffcc00;
+  font-weight: bold;
+  color: inherit;
   margin-bottom: 15px;
 }
 
@@ -151,7 +228,8 @@ h2 {
   .start-screen button,
   .genre-select button,
   .options button,
-  .results button {
+  .results button,
+  .error button {
     padding: 10px 20px; /* Original padding */
     font-size: 16px; /* Original size */
   }
@@ -198,7 +276,8 @@ h2 {
   .start-screen button,
   .genre-select button,
   .options button,
-  .results button {
+  .results button,
+  .error button {
     padding: 6px 12px; /* Smaller for tiny screens */
     font-size: 12px;
   }
